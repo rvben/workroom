@@ -3,6 +3,7 @@ const rootFiles = new Set([
   ".gitattributes",
   "README.md",
   "LICENSE",
+  "Makefile",
   "THIRD_PARTY_NOTICES.md",
   "SECURITY.md",
   "CONTRIBUTING.md",
