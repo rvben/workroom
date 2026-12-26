@@ -30,9 +30,9 @@ jobs:
         with:
           node-version: "24"
           cache: npm
-      - run: npm ci --include=dev
-      - run: npm run check
-      - run: npm run smoke:release
+      - run: make install
+      - run: make check
+      - run: make smoke-release
 
   hygiene:
     name: Repository hygiene
@@ -46,7 +46,7 @@ jobs:
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
         with:
           node-version: "24"
-      - run: npm run check:public
+      - run: make check-public
 
   secrets:
     name: Secrets
@@ -61,8 +61,8 @@ jobs:
         with:
           go-version: "1.25"
           cache: false
-      - run: go install github.com/zricethezav/gitleaks/v8@v8.30.1
-      - run: gitleaks git . --redact --log-opts=--all
+      - run: make ci-tools
+      - run: make secrets
 
   dependencies:
     name: Dependency audit
@@ -75,4 +75,4 @@ jobs:
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
         with:
           node-version: "24"
-      - run: npm audit --audit-level=moderate
+      - run: make audit
